@@ -219,4 +219,6 @@ You may have noticed that the array <code>palette</code> is being fed into the f
 ### Supersampling
 To obtain a higher quality image, we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve by rendering the high-res image to and off-screen **framebuffer** (<code>FBO</code>) and
 
+
+![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/pulsating.gif)
 ## Benchmark
