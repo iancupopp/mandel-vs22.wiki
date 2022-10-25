@@ -221,7 +221,60 @@ You may have noticed that the array <code>palette</code> is being fed into the f
 
 
 ### Supersampling
-To obtain a higher quality image, we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve by rendering the high-res image to and off-screen **framebuffer** (<code>FBO</code>) and
+To obtain a higher quality image, we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve by rendering the high-res image to and texture bound to an off-screen **framebuffer** (<code>FBO</code>). Then, we are going to use the <code>GL_LINEAR</code> function to map this high-res texture to a lower-res one (i.e. our screen/the <code>VBO</code>).
+
+Code for setting up the ```FBO```:
+```c++
+//Create & setup FBO
+  //The additional FBO is created (besides the default one) to allow for 
+  //rendering at a higher resolution (supersampling)
+  unsigned int FBO;
+  glGenFramebuffers(1, &FBO);
+
+
+  //Setting up the texture attachment for the framebuffer (mainly used for SSAA or rendering to a resolution
+  //which is independent from the window resolution (offscreen rendering)
+  unsigned int texture;
+  glGenTextures(1, &texture);
+  glBindTexture(GL_TEXTURE_2D, texture);
+  glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, screenWidth, screenHeight, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); // Prevents edge bleeding
+  glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); // Prevents edge bleeding
+
+  //Attach texture to FBO
+  glBindFramebuffer(GL_DRAW_FRAMEBUFFER, FBO);
+  glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);
+```
+
+In addition to this FBO, we will need another shader program, namely ```screenShader```. This program essentially handles vertex data to be rendered to the actual screen, while '''shader''' is used for rendering to the '''FBO''(texture).
+
+Code for rendering the Mandelbrot (SSAA):
+```c++
+ //Render mandelbrot to FBO
+    //std::cout << screenWidth << " " << screenHeight << "\n";
+    glViewport(0, 0, screenWidth, screenHeight);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+
+    //Bind back default FBO
+    glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+    glDisable(GL_DEPTH_TEST);
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    //Render mandelbrot texture to screen
+    //Also, switch to the screenShader (which chooses the interpolated color from the texture)
+    screenShader.use();
+    screenShader.setUniform2f("viewportDimensions", windowWidth, windowHeight);
+
+    glBindVertexArray(VAO);
+    glBindTexture(GL_TEXTURE_2D, texture);
+    glViewport(0, 0, windowWidth, windowHeight);
+    glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
+```
+
+Of course, other details have to be taken into account - such as setting a different (higher) resolution for the texture than the screen, etc. However, I am not going to go into such depth for simplicity's sake. I encourage you to check out the source code (main.cpp file) for a full explanation (I have added useful comments).
 
 
 ![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/pulsating.gif)
