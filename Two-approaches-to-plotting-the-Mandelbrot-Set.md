@@ -221,7 +221,7 @@ You may have noticed that the array <code>palette</code> is being fed into the f
 
 
 ### Supersampling (SSAA)
-To obtain a higher quality image, we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve by rendering the high-res image to and texture bound to an off-screen **framebuffer** (<code>FBO</code>). Then, we are going to use the <code>GL_LINEAR</code> function to map this high-res texture to a lower-res one (i.e. our screen/the <code>VBO</code>).
+To obtain a higher quality image (through an "[anti-aliasing](https://en.wikipedia.org/wiki/Supersampling)" technique), we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve this by rendering the high-res image to and texture bound to an off-screen **framebuffer** (<code>FBO</code>). Then, we are going to use the <code>GL_LINEAR</code> function to map this high-res texture to a lower-res one (i.e. our screen/the <code>VBO</code>).
 
 Code for setting up the ```FBO```:
 ```c++
@@ -276,6 +276,8 @@ Code for rendering the Mandelbrot (SSAA):
 
 Of course, other details have to be taken into account - such as setting a different (higher) resolution for the texture than the screen, etc. However, I am not going to go into such depth for simplicity's sake. I encourage you to check out the source code (main.cpp file) for a full explanation (I have added useful comments).
 
+### Adding Kernels
+As mentioned above, as a result of utilizing SSAA we are also utilizing another shader program '''shaderScreen''', and along with it another fragment shader, '''fragScreen.glsl'''. Since we are practically only "outputting" the pixels of the downsampled texture, we are able to do some post-processing on them, such as applying kernels (see [Computerphile Kernel Video](https://www.youtube.com/watch?v=uihBwtPIBxM) for intuition & quick explanation behind image kernels). Through experimenting with edge-detection kernels, my program has produced the "animation" below. To achieve the "pulsating" effect, the code is continuously shifting the color pallete (check **Configuration** for <code>palette_cycle_step</code>).
 
 ![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/pulsating.gif)
 ## Benchmark
