@@ -9,6 +9,10 @@ In less formal terms, the Mandelbrot Set is the set of all the complex numbers t
 I am not going to go into more depth of what the Mandelbrot set is, since there are tons of resources online with probably better explanations, but I recommend the [Numberphile](https://www.youtube.com/c/numberphile) YouTube videos on the Mandelbrot set to give intuition and an overall idea of what is going on.
 
 # Motivation
+
+Mandelbrot's beauty unfolds as we zoom in:
+![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/sequence%20panel.png)
+
 In the pursuit of creating software that utilizes the different computer's components efficiently, I came across the Mandelbrot Set, which also stunned me by its mathematical beauty. There were already many programs on the Internet which rendered fractals, but I wanted to create one of my own, so I could explore the different approaches to coding the set, and also plot the fractal in unique ways. I've written two C++ programs, one relying on the CPU (central processing unit) for doing the hard work, and the other on the GPU (graphics processing unit). I've compared the two variants and documented the methods I've used. Moreover, I've made it easy for other users who may want to tinker with these programs by providing a config file which determines the way in which the set is drawn to the screen (the GPU version is recommended due to performance concerns). The current features of the program are:
 - Exploring the Mandelbrot Set in a "Google Maps" manner (zoom/pan)
 - Setting custom gradients used for coloring the set
