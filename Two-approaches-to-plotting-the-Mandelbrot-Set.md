@@ -220,7 +220,7 @@ You may have noticed that the array <code>palette</code> is being fed into the f
 **Note:** These gradient points are provided in the config file (see **Configuration**).
 
 
-### Supersampling
+### Supersampling (SSAA)
 To obtain a higher quality image, we are able to render the Mandelbrot at a higher resolution (i.e. 4x the width/height) and then downscale the image to the window's resolution. We are going to achieve by rendering the high-res image to and texture bound to an off-screen **framebuffer** (<code>FBO</code>). Then, we are going to use the <code>GL_LINEAR</code> function to map this high-res texture to a lower-res one (i.e. our screen/the <code>VBO</code>).
 
 Code for setting up the ```FBO```:
