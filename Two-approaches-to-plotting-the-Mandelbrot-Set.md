@@ -108,7 +108,7 @@ Since we are processing four points at the same time, we want to stop either whe
 ### Border tracing
 Border tracing in action:
 
-![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/bt.gif)
+![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/BT.gif)
 
 This optimization won't take advantage of the newer technologies present in modern CPU's, but rather of a mathematical property of the Mandelbrot set. This property states that the Mandelbrot set is connected, meaning that if we are able to trace the border of a closed shape with the same color on its contour, we can simply fill it in after with that color. This means that all the pixels which lie inside that shape are basically "skipped", thus pruning our computation. Also, recall that we color each point (corresponding to a pixel on the screen) according to the number of iterations it took it to escape (or <code>max_iterations</code> if it doesn't).
 
