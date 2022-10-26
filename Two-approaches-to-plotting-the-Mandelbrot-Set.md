@@ -106,6 +106,10 @@ Since we are processing four points at the same time, we want to stop either whe
 **Note:** Because we are using intrinsics the traditional "while" loop has been replaced by an <code>if</code>/<code>goto</code> combo.
 
 ### Border tracing
+Border tracing in action:
+
+![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/bt.gif)
+
 This optimization won't take advantage of the newer technologies present in modern CPU's, but rather of a mathematical property of the Mandelbrot set. This property states that the Mandelbrot set is connected, meaning that if we are able to trace the border of a closed shape with the same color on its contour, we can simply fill it in after with that color. This means that all the pixels which lie inside that shape are basically "skipped", thus pruning our computation. Also, recall that we color each point (corresponding to a pixel on the screen) according to the number of iterations it took it to escape (or <code>max_iterations</code> if it doesn't).
 
 Tracing these borders is done by running an algorithm similar to BFS (breadth-first search). The method implies maintaining 2 queues:
@@ -277,7 +281,7 @@ Code for rendering the Mandelbrot (SSAA):
 Of course, other details have to be taken into account - such as setting a different (higher) resolution for the texture than the screen, etc. However, I am not going to go into such depth for simplicity's sake. I encourage you to check out the source code (main.cpp file) for a full explanation (I have added useful comments).
 
 ### Adding Kernels
-As mentioned above, as a result of utilizing SSAA we are also utilizing another shader program '''shaderScreen''', and along with it another fragment shader, '''fragScreen.glsl'''. Since we are practically only "outputting" the pixels of the downsampled texture, we are able to do some post-processing on them, such as applying kernels (see [Computerphile Kernel Video](https://www.youtube.com/watch?v=uihBwtPIBxM) for intuition & quick explanation behind image kernels). Through experimenting with edge-detection kernels, my program has produced the "animation" below. To achieve the "pulsating" effect, the code is continuously shifting the color pallete (check **Configuration** for <code>palette_cycle_step</code>).
+As mentioned above, as a result of utilizing SSAA we are also utilizing another shader program '''shaderScreen''', and along with it another fragment shader, '''fragScreen.glsl'''. Since we are practically only "outputting" the pixels of the downsampled texture, we are able to do some post-processing on them, such as applying kernels (see [Computerphile Kernel Video](https://www.youtube.com/watch?v=uihBwtPIBxM) for intuition & quick explanation behind image kernels). Through experimenting with edge-detection kernels, my program has produced the animation below. To achieve the pulsating effect, the code is continuously shifting the color pallete (check **Configuration** for <code>palette_cycle_step</code>).
 
 ![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/pulsating.gif)
 ## Benchmark
