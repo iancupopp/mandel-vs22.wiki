@@ -284,4 +284,53 @@ Of course, other details have to be taken into account - such as setting a diffe
 As mentioned above, as a result of utilizing SSAA we are also utilizing another shader program '''shaderScreen''', and along with it another fragment shader, '''fragScreen.glsl'''. Since we are practically only "outputting" the pixels of the downsampled texture, we are able to do some post-processing on them, such as applying kernels (see [Computerphile Kernel Video](https://www.youtube.com/watch?v=uihBwtPIBxM) for intuition & quick explanation behind image kernels). Through experimenting with edge-detection kernels, my program has produced the animation below. To achieve the pulsating effect, the code is continuously shifting the color pallete (check **Configuration** for <code>palette_cycle_step</code>).
 
 ![](https://github.com/iancupopp/mandel-vs22/raw/master/pictures/pulsating.gif)
-## Benchmark
+
+# Configuration
+**Note:** The configuration file ("mandel.cfg") only applies to the OpenGL/GPU project (mandel-vs22 repository).
+
+Sample config file:
+```cfg
+#Display
+fullscreen = true
+screen_width = 1920
+screen_height = 1080
+
+#Supersampling (SSAA)
+#Example: if "scale = 2", then the Mandelbrot will be rendered at (2xWidth) x (2xHeight) resolution
+scale = 2
+
+#Palette gradient - linearly interpolates between the RGB values of the points
+#Format: "gradient_point" + number + position(0-99),r(0-255),g(0-255),b(0-255)
+#Up to 20 gradient points can be added
+gradient_point1 = 0,0,7,100
+gradient_point2 = 16,32,107,203
+gradient_point3 = 42,237,255,255
+gradient_point4 = 64.25,255,170,0
+gradient_point5 = 85.75,0,2,0
+
+#Number of colors of the palette
+#If the iteration count exceeds this number, the palette repeats itself
+#Thus, decreasing this value will make the colors alternate faster
+n_colors = 20
+
+#Determines how fast the palette cycles (disco effect)
+#Example: if "pallete_cycle_step = 1", the iteration count for all pixels will be offset by 1 each iteration, thus creating the "disco effect"
+palette_cycle_step = 0
+
+#Default number of iterations
+max_iterations = 64
+
+#Iteration increase/decrease step
+iteration_step = 32
+
+#Zoom in center (coordinates of where to zoom)
+x_zoom = -1.256618
+y_zoom = 0.030860
+
+#Apply smoothing between consecutive iteration levels (1 - true/0 - false)
+smooth = false
+
+zoom_speed = 1
+```
+
+# Benchmark
