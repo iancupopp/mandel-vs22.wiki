@@ -3,7 +3,9 @@
 ![](https://github.com/iancupopp/mandel-vs22/blob/master/pictures/palette.png?raw=true)
 # What is the Mandelbrot set?
 In its most formal, Wikipedia definition:
-<blockquote>The Mandelbrot set is the set of complex numbers $c$ for which the function $f_c(z)=z^2+c$ does not diverge to infinity when iterated from $z=0$, i.e., for which the sequence $f_c(0)$, $f_c(f_c(0))$, etc., remains bounded in absolute value.</blockquote>
+
+The Mandelbrot set is the set of complex numbers $c$ for which the function $f_c(z)=z^2+c$ does not diverge to infinity when iterated from $z=0$, i.e., for which the sequence $f_c(0)$, $f_c(f_c(0))$, etc., remains bounded in absolute value.
+
 In less formal terms, the Mandelbrot Set is the set of all the complex numbers that hold a certain property. A complex number consists of a real and imaginary part, which can be represented on the XY axis, that is why in most representations, you can see a central black bulb (corresponding to the complex numbers inside the set). The points on the XY axis which hold this property are usually assigned the color black, on a white background (white - points that do not belong to the set). The property held by the points in the set is that we can repeatedly apply the function $f_c(z) = z^2+c$ to the complex number $c$, with $z=0$ initially so that $z$ remains bounded, that it doesn't diverge. To color the Mandelbrot with something other than black and white, we can check *when* $z$ exits the orbit, and assign colors according to the iteration count (the number of times we applied the function $f$).
 
 I am not going to go into more depth of what the Mandelbrot set is, since there are tons of resources online with probably better explanations, but I recommend the [Numberphile](https://www.youtube.com/c/numberphile) YouTube videos on the Mandelbrot set to give intuition and an overall idea of what is going on.
